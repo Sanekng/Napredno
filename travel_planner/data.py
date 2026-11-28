@@ -1,5 +1,3 @@
-"""Sample road network (illustrative values, not real timetables)."""
-
 from travel_planner.graph import Graph
 
 # (city A, city B, time in hours, cost in EUR)

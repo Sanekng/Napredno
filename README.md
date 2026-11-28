@@ -55,15 +55,6 @@ start and end, unknown city, disconnected cities, invalid weights, invalid
 `optimize` value, symmetry of roads). `tests/test_api.py` tests the HTTP layer
 (success, 404, 422 for a wrong `optimize` value and for an empty city name).
 
-## Security scan results
-
-<!-- Fill in after running the commands above on your machine. -->
-
-- **bandit:** _paste the summary here (e.g. "No issues identified")._
-- **pip-audit:** _paste the summary here. If a vulnerability is reported, either
-  upgrade the package in `requirements.txt` or explain why it does not affect
-  this project._
-
 ## Risks and mitigations
 
 1. **Invalid or malicious input.** A client could send empty, huge or wrongly

@@ -1,5 +1,3 @@
-"""Road graph and Dijkstra shortest-route search."""
-
 from __future__ import annotations
 
 import heapq
