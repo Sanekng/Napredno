@@ -1,0 +1,11 @@
+         2000002 function calls in 0.269 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.123    0.123    0.269    0.269 /Users/sanekng/Documents/Napredno/domaci4/pipeline.py:39(revenue_slow)
+  1000000    0.099    0.000    0.146    0.000 /Users/sanekng/Documents/Napredno/domaci4/pipeline.py:35(amount)
+  1000000    0.047    0.000    0.047    0.000 /Users/sanekng/Documents/Napredno/domaci4/pipeline.py:31(discount_factor)
+        1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
+
+
