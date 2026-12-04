@@ -1,12 +1,12 @@
-         1000005 function calls in 0.208 seconds
+         1000005 function calls in 0.206 seconds
 
    Ordered by: internal time
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.139    0.139    0.208    0.208 pipeline.py:19(revenue_slow)
-  1000000    0.069    0.000    0.069    0.000 pipeline.py:13(amount)
-        1    0.000    0.000    0.208    0.208 {built-in method builtins.exec}
-        1    0.000    0.000    0.208    0.208 <string>:1(<module>)
+        1    0.138    0.138    0.206    0.206 pipeline.py:19(revenue_slow)
+  1000000    0.068    0.000    0.068    0.000 pipeline.py:13(amount)
+        1    0.000    0.000    0.206    0.206 {built-in method builtins.exec}
+        1    0.000    0.000    0.206    0.206 <string>:1(<module>)
         1    0.000    0.000    0.000    0.000 {method 'disable' of '_lsprof.Profiler' objects}
         1    0.000    0.000    0.000    0.000 {built-in method builtins.len}
 

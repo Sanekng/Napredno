@@ -14,11 +14,11 @@ def main() -> None:
     csv_path = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
-        else PROJECT_ROOT / "data" / "rezervacije.csv"
+        else PROJECT_ROOT / "data" / "reservations.csv"
     )
     service = ReservationService(
         CsvReservationSource(csv_path),
-        TextReportWriter(PROJECT_ROOT / "output" / "izvjestaj.txt"),
+        TextReportWriter(PROJECT_ROOT / "output" / "report.txt"),
     )
     service.process()
 

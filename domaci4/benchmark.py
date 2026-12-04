@@ -38,17 +38,17 @@ for n in sizes2:
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
 ax1.bar([str(n) for n in sizes1], speedups1)
-ax1.axhline(5, color="red", linestyle="--", label="cilj 5x")
-ax1.set_title("NumPy u odnosu na Python")
-ax1.set_xlabel("Broj redova")
-ax1.set_ylabel("Ubrzanje (puta)")
+ax1.axhline(5, color="red", linestyle="--", label="target 5x")
+ax1.set_title("NumPy vs pure Python")
+ax1.set_xlabel("Rows")
+ax1.set_ylabel("Speedup (times)")
 ax1.legend()
 
 ax2.plot([n / 1e6 for n in sizes2], times_np, "o-", label="NumPy")
 ax2.plot([n / 1e6 for n in sizes2], times_dask, "o-", label="Dask")
 ax2.set_title("NumPy vs Dask")
-ax2.set_xlabel("Broj redova (miliona)")
-ax2.set_ylabel("Vrijeme (s)")
+ax2.set_xlabel("Rows (millions)")
+ax2.set_ylabel("Time (s)")
 ax2.legend()
 
 plt.tight_layout()

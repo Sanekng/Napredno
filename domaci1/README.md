@@ -1,76 +1,77 @@
-# Obrada rezervacija
+# Reservation processing
 
-Program učitava rezervacije iz CSV datoteke, računa iznos svake rezervacije
-(broj noćenja * cijena po noćenju) i čuva tekstualni izvještaj.
+The program loads reservations from a CSV file, calculates the amount of each
+reservation (number of nights * price per night) and saves a text report.
 
-## Struktura projekta
+## Project structure
 
-- `obrada.py` - pokretanje programa.
-- `reservation_app/` - Python paket sa kodom aplikacije:
-  - `models.py` - klasa `Reservation`.
-  - `sources.py` - CSV izvor, memorijski izvor i `ReservationSource` protokol.
-  - `reports.py` - `TextReportWriter` i `ReportWriter` protokol.
-  - `service.py` - `ReservationService`, koji koordinira obradu.
-- `data/rezervacije.csv` - primjer ulaznih podataka.
-- `output/` - direktorij za generisani izvještaj.
-- `tests/test_service.py` - pytest testovi.
+- `main.py` - starts the program.
+- `reservation_app/` - Python package with the application code:
+  - `models.py` - the `Reservation` class.
+  - `sources.py` - CSV source, memory source and the `ReservationSource` protocol.
+  - `reports.py` - `TextReportWriter` and the `ReportWriter` protocol.
+  - `service.py` - `ReservationService`, which coordinates the processing.
+- `data/reservations.csv` - example input data.
+- `output/` - directory for the generated report.
+- `tests/test_service.py` - pytest tests.
 
-CSV red ima oblik `ime,broj_noćenja,cijena_po_noćenju`, na primjer:
+A CSV row has the form `name,nights,price_per_night`, for example:
 
 ```text
 Ana,2,25.00
 Marko,3,10.00
 ```
 
-## SRP, DIP i Protocol
+## SRP, DIP and Protocol
 
-Svaka klasa ima jednu glavnu odgovornost: izvor učitava podatke, servis računa
-iznose, a izvještaj ih zapisuje. To je Single Responsibility Principle (SRP).
+Each class has one main responsibility: the source loads the data, the service
+calculates the amounts and the report writer saves them. This is the Single
+Responsibility Principle (SRP).
 
-`ReservationService` dobija izvor i izvještaj kroz konstruktor. Ne pravi
-konkretne objekte sam i zavisi od jednostavnih protokola, što primjenjuje
-Dependency Inversion Principle (DIP). Zbog toga se novi izvor može dodati bez
-izmjene servisa.
+`ReservationService` receives the source and the report writer through its
+constructor. It does not create concrete objects itself and depends on simple
+protocols, which applies the Dependency Inversion Principle (DIP). Because of
+this, a new source can be added without changing the service.
 
-`ReservationSource` opisuje objekat koji ima `load()` metodu, a `ReportWriter`
-opisuje objekat koji ima `write()` metodu. Python `Protocol` omogućava da
-konkretne klase slijede ovaj dogovor bez nasljeđivanja.
+`ReservationSource` describes an object that has a `load()` method, and
+`ReportWriter` describes an object that has a `write()` method. Python
+`Protocol` lets concrete classes follow this contract without inheritance.
 
-## Pokretanje
+## Run
 
-Instalirajte pytest ako je potrebno:
+Install pytest if needed:
 
 ```text
 pip install -r requirements.txt
 ```
 
-Pokrenite program sa CSV datotekom:
+Run the program with a CSV file:
 
 ```text
-python obrada.py rezervacije.csv
+python main.py reservations.csv
 ```
 
-Program zapisuje `output/izvjestaj.txt`. Ako se putanja ne navede, koristi
-`data/rezervacije.csv`. Podrazumijevane putanje se računaju u odnosu na
-direktorij projekta, pa se program može pokrenuti i iz drugog direktorija.
+The program writes `output/report.txt`. If no path is given, it uses
+`data/reservations.csv`. Default paths are relative to the project directory,
+so the program can also be run from another directory.
 
-Za pokretanje sa primjerom:
+To run it with the example:
 
 ```text
-python obrada.py
+python main.py
 ```
 
-## Testovi
+## Tests
 
 ```text
 pytest
 ```
 
-Testovi koriste `MemoryReservationSource`, pa za testiranje nije potrebna
-stvarna CSV datoteka. Isti `ReservationService` radi i sa CSV i sa memorijskim
-izvorom.
+The tests use `MemoryReservationSource`, so no real CSV file is needed for
+testing. The same `ReservationService` works with both the CSV and the memory
+source.
 
-Testovi se mogu pokrenuti i direktno:
+The tests can also be run directly:
 
 ```text
 python tests/test_service.py
@@ -78,8 +79,10 @@ python tests/test_service.py
 
 ## AI usage
 
-AI je korišten kao pomoć pri refaktoriranju koda i pisanju testova.
+AI was used as help with refactoring the code and writing the tests.
 
-Originalni kod je podijeljen u manje klase. Dodani su Protocol interfejsi i testovi koji koriste alternativni izvor podataka.
+The original code was split into smaller classes. Protocol interfaces were
+added, along with tests that use an alternative data source.
 
-Pregledao sam generisani kod i napravio izmjene kako bi bio jednostavniji i razumljiviji.
+I reviewed the generated code and made changes to keep it simpler and easier to
+understand.
